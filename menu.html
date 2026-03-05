@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Menu - Sweet Dreams Cake Shop</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body
+    class="bg-gradient-to-br from-pink-50 via-white to-pink-100 min-h-screen relative overflow-x-hidden"
+  >
+    <div class="decorative-shape w-96 h-96 -top-48 -right-48"></div>
+    <div
+      class="decorative-shape w-80 h-80 -bottom-40 -left-40"
+      style="animation-delay: 2s"
+    ></div>
+    <div
+      class="decorative-shape w-72 h-72 top-1/2 left-1/4"
+      style="animation-delay: 4s"
+    ></div>
+
+    <nav
+      class="bg-white/90 backdrop-blur-md shadow-lg sticky top-0 z-50 border-b-2 border-pink-100"
+    >
+      <div class="container mx-auto px-6 py-4">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center space-x-2">
+            <i class="fas fa-birthday-cake text-3xl text-pink-500"></i>
+            <a
+              href="index.html"
+              class="text-2xl font-bold text-gradient font-sweet"
+              >Sweet Dreams</a
+            >
+            <span class="text-pink-400 text-xl"></span>
+          </div>
+          <div class="hidden md:flex items-center space-x-8">
+            <a
+              href="index.html#home"
+              class="text-gray-700 hover:text-pink-500 transition font-semibold relative group"
+              >Home
+              <span
+                class="absolute -bottom-1 left-0 w-0 h-0.5 bg-pink-500 transition-all group-hover:w-full"
+              ></span
+            ></a>
+            <a
+              href="index.html#cakes"
+              class="text-gray-700 hover:text-pink-500 transition font-semibold relative group"
+              >Cakes
+              <span
+                class="absolute -bottom-1 left-0 w-0 h-0.5 bg-pink-500 transition-all group-hover:w-full"
+              ></span
+            ></a>
+            <a
+              href="index.html#about"
+              class="text-gray-700 hover:text-pink-500 transition font-semibold relative group"
+              >About
+              <span
+                class="absolute -bottom-1 left-0 w-0 h-0.5 bg-pink-500 transition-all group-hover:w-full"
+              ></span
+            ></a>
+            <a
+              href="menu.html"
+              class="text-pink-500 transition font-semibold relative group"
+              >Menu
+              <span
+                class="absolute -bottom-1 left-0 w-full h-0.5 bg-pink-500"
+              ></span>
+            </a>
+            <a
+              href="index.html#contact"
+              class="text-gray-700 hover:text-pink-500 transition font-semibold relative group"
+              >Contact
+              <span
+                class="absolute -bottom-1 left-0 w-0 h-0.5 bg-pink-500 transition-all group-hover:w-full"
+              ></span
+            ></a>
+            <a
+              href="admin-login.html"
+              class="text-gray-700 hover:text-pink-500 transition font-semibold relative group"
+              >Admin Login
+              <span
+                class="absolute -bottom-1 left-0 w-0 h-0.5 bg-pink-500 transition-all group-hover:w-full"
+              ></span>
+            </a>
+            <a
+              href="cart.html"
+              class="relative text-gray-700 hover:text-pink-500 transition font-semibold group"
+            >
+              <i class="fas fa-shopping-cart text-xl"></i>
+              <span
+                id="cart-count"
+                class="absolute -top-3 -right-3 bg-pink-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full"
+                >0</span
+              >
+            </a>
+          </div>
+          <button class="md:hidden text-pink-500 text-2xl" id="menuBtn">
+            <i class="fas fa-bars"></i>
+          </button>
+        </div>
+        <div class="hidden md:hidden bg-white border-t" id="mobileMenu">
+          <div class="container mx-auto px-6 py-4 space-y-3">
+            <a
+              href="index.html#home"
+              class="block text-gray-700 hover:text-pink-500 transition"
+              >Home</a
+            >
+            <a
+              href="index.html#cakes"
+              class="block text-gray-700 hover:text-pink-500 transition"
+              >Cakes</a
+            >
+            <a
+              href="index.html#about"
+              class="block text-gray-700 hover:text-pink-500 transition"
+              >About</a
+            >
+            <a
+              href="index.html#contact"
+              class="block text-gray-700 hover:text-pink-500 transition"
+              >Contact</a
+            >
+            <a
+              href="menu.html"
+              class="block text-gray-700 hover:text-pink-500 transition"
+              >Menu</a
+            >
+            <a
+              href="admin-login.html"
+              class="block text-gray-700 hover:text-pink-500 transition"
+              >Admin Login</a
+            >
+            <a
+              href="cart.html"
+              class="block text-gray-700 hover:text-pink-500 transition relative" 
+            >
+              <i class="fas fa-shopping-cart text-xl"></i>
+              <span
+                id="mobile-cart-count"
+                class="absolute -top-3 -right-3 bg-pink-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full"
+                >0</span
+              >Cart</a 
+            >
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <section id="menu" class="py-20 px-6 gradient-pink-light">
+      <div class="container mx-auto">
+        <div class="text-center mb-16 relative">
+          <div
+            class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-8"
+          >
+            <span class="text-4xl">🍰</span>
+          </div>
+          <h1 class="text-4xl md:text-5xl font-bold mb-4 section-title">
+            <span class="text-gradient font-sweet text-5xl md:text-6xl"
+              >Our Menu</span
+            >
+          </h1>
+          <p class="text-gray-600 text-lg max-w-2xl mx-auto">
+            Explore our delicious collection of handcrafted cakes, managed
+            directly from our shop's kitchen!
+          </p>
+        </div>
+
+        <div
+          id="dynamicMenuContainer"
+          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+        ></div>
+      </div>
+    </section>
+
+    <footer
+      class="gradient-pink-dark text-white py-12 px-6 relative overflow-hidden"
+    >
+      <div class="container mx-auto text-center">
+        <p>&copy; 2026 Sweet Dreams Cake Shop. All rights reserved.</p>
+      </div>
+    </footer>
+    <script>
+      function loadMenu() {
+        const container = document.getElementById("dynamicMenuContainer");
+        const cakes = JSON.parse(localStorage.getItem("cakes")) || [];
+        if (cakes.length === 0) {
+          container.innerHTML = `<p class="col-span-full text-center text-gray-500 italic text-xl">No cakes available yet. Add some in the Admin panel! 🧁</p>`;
+          return;
+        }
+        container.innerHTML = cakes
+          .map(
+            (cake, index) => `
+                <div class="card-hover bg-white rounded-2xl shadow-lg overflow-hidden h-full">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="${cake.image}" alt="${cake.name}" class="w-full h-full object-cover transition-transform duration-300 hover:scale-110">
+                        <div class="absolute top-4 right-4 bg-pink-500 text-white px-4 py-2 rounded-full text-sm font-bold shadow-lg">
+                            💰 $${cake.price}
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-2 flex items-center gap-2">
+                            <span>${cake.name}</span>
+                            <span class="text-pink-400 text-lg">💖</span>
+                        </h3>
+                        <p class="text-gray-600 mb-4">${cake.description}</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-pink-500 font-semibold">✨ Freshly Added</span>
+                            <span class="text-gray-500 text-sm">⭐ 5.0</span>
+                        </div>
+                        <button class="add-to-cart-menu bg-pink-500 hover:bg-pink-600 text-white px-6 py-2 rounded-full font-semibold w-full transition-colors" data-cake-index="${index}">
+                            <i class="fas fa-shopping-cart mr-2"></i>Add to Cart 🛒
+                        </button>
+                    </div>
+                </div>
+            `,
+          )
+          .join("");
+
+        // Wire up Add to Cart buttons with notification and green "Added!" state
+        container.querySelectorAll(".add-to-cart-menu").forEach((btn) => {
+          btn.addEventListener("click", function () {
+            const index = parseInt(this.getAttribute("data-cake-index"), 10);
+            const cake = cakes[index];
+            if (cake && typeof addToCartFromMenu === "function") {
+              const price = typeof cake.price === "number" ? cake.price : parseFloat(cake.price) || 0;
+              addToCartFromMenu(cake.name, price, cake.image, this);
+            }
+          });
+        });
+      }
+      document.addEventListener("DOMContentLoaded", loadMenu);
+    </script>
+    <script src="script.js"></script>
+  </body>
+</html>

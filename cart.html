@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Your Cart - Sweet Dreams</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body class="bg-pink-50 min-h-screen p-8">
+    <div class="container mx-auto max-w-4xl bg-white rounded-3xl shadow-xl p-8">
+        <h1 class="text-4xl font-bold text-pink-600 mb-8 flex items-center gap-3">
+            <i class="fas fa-shopping-basket"></i> Your Sweet Treats
+        </h1>
+
+        <div id="cart-items" class="space-y-6">
+            </div>
+
+        <div class="mt-10 border-t pt-6">
+            <div class="flex justify-between text-2xl font-bold text-gray-800">
+                <span>Total Amount:</span>
+                <span id="cart-total">$0.00</span>
+            </div>
+            <div class="mt-8 flex gap-4">
+                <a href="menu.html" class="flex-1 text-center py-4 border-2 border-pink-500 text-pink-500 rounded-xl font-bold hover:bg-pink-50 transition">Continue Shopping</a>
+                <button onclick="checkout()" class="flex-1 py-4 bg-pink-500 text-white rounded-xl font-bold hover:bg-pink-600 shadow-lg transition">Checkout Now</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function displayCart() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const container = document.getElementById('cart-items');
+            const totalElement = document.getElementById('cart-total');
+            
+            if (cart.length === 0) {
+                container.innerHTML = `<p class="text-center text-gray-500 py-10">Your cart is empty. Go get some cake! 🍰</p>`;
+                totalElement.innerText = "$0.00";
+                return;
+            }
+
+            let total = 0;
+            container.innerHTML = cart.map((item, index) => {
+                const qty = item.quantity || 1;
+                total += item.price * qty;
+                return `
+                    <div class="flex items-center justify-between border-b pb-4">
+                        <div class="flex items-center gap-4">
+                            <img src="${item.image}" class="w-20 h-20 object-cover rounded-lg">
+                            <div>
+                                <h3 class="font-bold text-lg">${item.name}</h3>
+                                <p class="text-gray-500">$${item.price} x ${qty}</p>
+                            </div>
+                        </div>
+                        <button onclick="removeItem(${index})" class="text-red-400 hover:text-red-600">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+            
+            totalElement.innerText = `$${total.toFixed(2)}`;
+        }
+
+        function removeItem(index) {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            cart.splice(index, 1);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            displayCart();
+        }
+
+        function showNotification(message) {
+            const existing = document.querySelector(".notification");
+            if (existing) existing.remove();
+
+            const notification = document.createElement("div");
+            notification.className = "notification fixed top-24 right-6 bg-pink-500 text-white px-6 py-4 rounded-lg shadow-lg z-50 transform translate-x-full transition-transform duration-300";
+            notification.innerHTML = `
+                <div class="flex items-center space-x-3">
+                    <i class="fas fa-check-circle text-2xl"></i>
+                    <span class="font-semibold">${message}</span>
+                </div>
+            `;
+
+            document.body.appendChild(notification);
+
+            setTimeout(() => notification.classList.remove("translate-x-full"), 100);
+
+            setTimeout(() => {
+                notification.classList.add("translate-x-full");
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+
+        function checkout() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            if (cart.length > 0) {
+                // Calculate total
+                let total = 0;
+                cart.forEach(item => {
+                    const qty = item.quantity || 1;
+                    total += item.price * qty;
+                });
+                // Save order to localStorage
+                const orders = JSON.parse(localStorage.getItem('orders')) || [];
+                orders.push({
+                    items: cart,
+                    total: total,
+                    date: new Date().toISOString()
+                });
+                localStorage.setItem('orders', JSON.stringify(orders));
+            }
+            showNotification("Thank you for your order! We'll be in touch soon! 🎂");
+            localStorage.removeItem('cart');
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 1500);
+        }
+
+        window.onload = displayCart;
+    </script>
+</body>
+</html>

@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sweet Dreams Cake Shop</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body
+    class="bg-gradient-to-br from-pink-50 via-white to-pink-100 min-h-screen relative overflow-x-hidden"
+  >
+    <div class="decorative-shape w-96 h-96 -top-48 -right-48"></div>
+    <div
+      class="decorative-shape w-80 h-80 -bottom-40 -left-40"
+      style="animation-delay: 2s"
+    ></div>
+    <div
+      class="decorative-shape w-72 h-72 top-1/2 left-1/4"
+      style="animation-delay: 4s"
+    ></div>
+    <!-- Navigation -->
+    <nav
+      class="bg-white/90 backdrop-blur-md shadow-lg sticky top-0 z-50 border-b-2 border-pink-100"
+    >
+      <div class="container mx-auto px-6 py-4">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center space-x-2">
+            <i class="fas fa-birthday-cake text-3xl text-pink-500"></i>
+            <span class="text-2xl font-bold text-gradient font-sweet"
+              >Sweet Dreams</span
+            >
+            <span class="text-pink-400 text-xl"></span>
+          </div>
+          <div class="hidden md:flex items-center space-x-8">
+            <a
+              href="#home"
+              class="text-gray-700 hover:text-pink-500 transition font-semibold relative group"
+              >Home
+              <span
+                class="absolute -bottom-1 left-0 w-0 h-0.5 bg-pink-500 transition-all group-hover:w-full"
+              ></span>
+            </a>
+            <a
+              href="#cakes"
+              class="text-gray-700 hover:text-pink-500 transition font-semibold relative group"
+              >Cakes
+              <span
+                class="absolute -bottom-1 left-0 w-0 h-0.5 bg-pink-500 transition-all group-hover:w-full"
+              ></span>
+            </a>
+            <a
+              href="#about"
+              class="text-gray-700 hover:text-pink-500 transition font-semibold relative group"
+              >About
+              <span
+                class="absolute -bottom-1 left-0 w-0 h-0.5 bg-pink-500 transition-all group-hover:w-full"
+              ></span>
+            </a>
+            <a
+              href="menu.html"
+              class="text-gray-700 hover:text-pink-500 transition font-semibold relative group"
+              >Menu
+              <span
+                class="absolute -bottom-1 left-0 w-0 h-0.5 bg-pink-500 transition-all group-hover:w-full"
+              ></span>
+            </a>
+            <a
+              href="#contact"
+              class="text-gray-700 hover:text-pink-500 transition font-semibold relative group"
+              >Contact
+              <span
+                class="absolute -bottom-1 left-0 w-0 h-0.5 bg-pink-500 transition-all group-hover:w-full"
+              ></span>
+            </a>
+            <a
+              href="admin-login.html"
+              class="text-gray-700 hover:text-pink-500 transition font-semibold relative group"
+              >Admin Login
+              <span
+                class="absolute -bottom-1 left-0 w-0 h-0.5 bg-pink-500 transition-all group-hover:w-full"
+              ></span>
+            </a>
+            <a
+              href="cart.html"
+              class="relative text-gray-700 hover:text-pink-500 transition font-semibold group"
+            >
+              <i class="fas fa-shopping-cart text-xl"></i>
+              <span
+                id="cart-count"
+                class="absolute -top-3 -right-3 bg-pink-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full"
+                >0</span
+              >
+            </a>
+          </div>
+          <button class="md:hidden text-pink-500 text-2xl" id="menuBtn">
+            <i class="fas fa-bars"></i>
+          </button>
+        </div>
+      </div>
+      <!-- Responsive Menu-->
+      <div class="hidden md:hidden bg-white border-t" id="mobileMenu">
+        <div class="container mx-auto px-6 py-4 space-y-3">
+          <a
+            href="#home"
+            class="block text-gray-700 hover:text-pink-500 transition"
+            >Home</a
+          >
+          <a
+            href="#cakes"
+            class="block text-gray-700 hover:text-pink-500 transition"
+            >Cakes</a
+          >
+          <a
+            href="#about"
+            class="block text-gray-700 hover:text-pink-500 transition"
+            >About</a
+          >
+          <a
+            href="#contact"
+            class="block text-gray-700 hover:text-pink-500 transition"
+            >Contact</a
+          >
+          <a
+            href="menu.html"
+            class="block text-gray-700 hover:text-pink-500 transition"
+            >Menu</a
+          >
+          <a
+            href="admin-login.html"
+            class="block text-gray-700 hover:text-pink-500 transition"
+            >Admin Login</a
+          >
+          <a
+            href="cart.html"
+            class="block text-gray-700 hover:text-pink-500 transition relative"
+          >
+            <i class="fas fa-shopping-cart text-xl"></i>
+            <span
+              id="mobile-cart-count"
+              class="absolute -top-3 -right-3 bg-pink-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full"
+              >0</span
+            >Cart</a
+          >
+        </div>
+      </div>
+    </nav>
+    <section id="home" class="gradient-pink-light py-20 px-6">
+      <div class="container mx-auto">
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+          <div class="text-center md:text-left relative z-10">
+            <div class="inline-block mb-4">
+              <span class="text-pink-400 text-2xl">✨</span>
+              <span class="text-pink-500 font-sweet text-3xl">Fresh Daily</span>
+              <span class="text-pink-400 text-2xl">✨</span>
+            </div>
+            <h1 class="text-5xl md:text-6xl font-bold mb-6">
+              <span class="text-gradient font-sweet text-6xl md:text-7xl"
+                >Delicious Cakes</span
+              ><br />
+              <span class="text-gray-800"
+                >Made with <span class="text-pink-500">💕</span> Love</span
+              >
+            </h1>
+            <p class="text-gray-600 text-lg mb-8">
+              Indulge in our handcrafted cakes, baked fresh daily with the
+              finest ingredients. Every bite is a celebration!
+            </p>
+            <div
+              class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start"
+            >
+              <button
+                class="btn-pink text-white px-8 py-4 rounded-full font-semibold text-lg relative overflow-hidden"
+              >
+                <a href="#cakes" class="text-white no-underline"
+                  >✨ Order Now ✨</a
+                >
+              </button>
+              <button
+                class="bg-white text-pink-500 px-8 py-4 rounded-full font-semibold text-lg border-2 border-pink-500 hover:bg-pink-50 transition hover:shadow-lg hover:scale-105"
+              >
+                <a href="menu.html"
+                  ><i class="fas fa-cake mr-2"></i>View Menu</a
+                >
+              </button>
+            </div>
+          </div>
+          <div class="relative">
+            <div class="animate-float">
+              <div
+                class="bg-white rounded-3xl shadow-2xl p-8 transform rotate-3"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&h=600&fit=crop"
+                  alt="Beautiful Cake"
+                  class="rounded-2xl w-full h-auto"
+                />
+              </div>
+            </div>
+            <div
+              class="absolute -top-4 -right-4 bg-gradient-to-br from-pink-400 to-pink-600 text-white rounded-full w-20 h-20 flex items-center justify-center shadow-2xl animate-float"
+              style="animation-delay: 0.5s"
+            >
+              <i class="fas fa-heart text-3xl"></i>
+            </div>
+            <div
+              class="absolute top-10 left-10 heart-float"
+              style="animation-delay: 1s"
+            >
+              💖
+            </div>
+            <div
+              class="absolute bottom-20 right-20 heart-float"
+              style="animation-delay: 2s"
+            >
+              💕
+            </div>
+            <div
+              class="absolute top-1/2 left-5 sparkle"
+              style="animation-delay: 0.5s"
+            >
+              ✨
+            </div>
+            <div
+              class="absolute top-1/3 right-10 sparkle"
+              style="animation-delay: 1.5s"
+            >
+              ✨
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section
+      id="cakes"
+      class="py-20 px-6 bg-gradient-to-b from-white via-pink-50/30 to-white relative"
+    >
+      <div class="container mx-auto">
+        <div class="text-center mb-16 relative">
+          <div
+            class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-8"
+          >
+            <span class="text-4xl">🎂</span>
+          </div>
+          <h2 class="text-4xl md:text-5xl font-bold mb-4 section-title">
+            <span class="text-gradient font-sweet text-5xl md:text-6xl"
+              >Our Special Cakes</span
+            >
+          </h2>
+          <p class="text-gray-600 text-lg max-w-2xl mx-auto">
+            Discover our collection of handcrafted cakes, each one a masterpiece
+            of flavor and design
+          </p>
+        </div>
+
+        <div class="carousel-container relative">
+          <div class="carousel-track" id="carouselTrack"></div>
+          <div class="carousel-dots" id="carouselDots"></div>
+        </div>
+      </div>
+    </section>
+    <section id="about" class="gradient-pink-light py-20 px-6 relative">
+      <div class="container mx-auto">
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+          <div>
+            <img
+              src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=600&h=600&fit=crop"
+              alt="Bakery"
+              class="rounded-3xl shadow-2xl w-full"
+            />
+          </div>
+          <div>
+            <h2 class="text-4xl md:text-5xl font-bold mb-6 section-title">
+              <span class="text-gradient font-sweet text-5xl md:text-6xl"
+                >About Our Bakery</span
+              >
+            </h2>
+            <p class="text-gray-700 text-lg mb-4">
+              With over 10 years of experience, Sweet Dreams has been creating
+              magical moments through our delicious cakes. We use only the
+              finest ingredients and traditional baking methods to ensure every
+              cake is perfect.
+            </p>
+            <p class="text-gray-700 text-lg mb-6">
+              Our passionate team of bakers works tirelessly to bring you cakes
+              that not only look beautiful but taste absolutely divine. From
+              birthdays to weddings, we make every occasion special.
+            </p>
+            <div class="grid grid-cols-3 gap-6">
+              <div
+                class="text-center p-4 rounded-2xl bg-white/50 hover:bg-white/80 transition-all hover:scale-105"
+              >
+                <div class="text-5xl font-bold text-gradient mb-2">500+</div>
+                <div class="text-gray-700 font-semibold">Happy Customers</div>
+                <div class="text-pink-400 mt-2">💕</div>
+              </div>
+              <div
+                class="text-center p-4 rounded-2xl bg-white/50 hover:bg-white/80 transition-all hover:scale-105"
+              >
+                <div class="text-5xl font-bold text-gradient mb-2">1000+</div>
+                <div class="text-gray-700 font-semibold">Cakes Baked</div>
+                <div class="text-pink-400 mt-2">🎂</div>
+              </div>
+              <div
+                class="text-center p-4 rounded-2xl bg-white/50 hover:bg-white/80 transition-all hover:scale-105"
+              >
+                <div class="text-5xl font-bold text-gradient mb-2">10+</div>
+                <div class="text-gray-700 font-semibold">Years Experience</div>
+                <div class="text-pink-400 mt-2">⭐</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="py-20 px-6 bg-white">
+      <div class="container mx-auto max-w-4xl">
+        <div class="text-center mb-16">
+          <h2 class="text-4xl md:text-5xl font-bold mb-4 section-title">
+            <span class="text-gradient font-sweet text-5xl md:text-6xl"
+              >Get In Touch</span
+            >
+          </h2>
+          <p class="text-gray-600 text-lg">
+            Have a special occasion? Let's create something amazing together!
+          </p>
+        </div>
+
+        <div
+          class="bg-gradient-to-br from-pink-50 to-white rounded-3xl shadow-2xl p-8 md:p-12 border-2 border-pink-200/50 relative overflow-hidden"
+        >
+          <div class="absolute top-5 right-5 text-4xl opacity-20">💌</div>
+          <div class="absolute bottom-5 left-5 text-4xl opacity-20">🍰</div>
+          <form id="contactForm" class="space-y-6">
+            <div class="grid md:grid-cols-2 gap-6">
+              <div>
+                <label class="block text-gray-700 font-semibold mb-2"
+                  >Name</label
+                >
+                <input
+                  id="userName"
+                  type="text"
+                  class="w-full px-4 py-3 rounded-lg border-2 border-pink-200 focus:border-pink-500 focus:outline-none transition"
+                  placeholder="Your Name"
+                  required
+                />
+              </div>
+              <div>
+                <label class="block text-gray-700 font-semibold mb-2"
+                  >Email</label
+                >
+                <input
+                  id="userEmail"
+                  type="email"
+                  class="w-full px-4 py-3 rounded-lg border-2 border-pink-200 focus:border-pink-500 focus:outline-none transition"
+                  placeholder="your@email.com"
+                  required
+                />
+              </div>
+            </div>
+            <div>
+              <label class="block text-gray-700 font-semibold mb-2"
+                >Message</label
+              >
+              <textarea
+                id="userMessage"
+                rows="5"
+                class="w-full px-4 py-3 rounded-lg border-2 border-pink-200 focus:border-pink-500 focus:outline-none transition"
+                placeholder="Tell us about your cake needs..."
+                required
+              ></textarea>
+            </div>
+            <button
+              type="submit"
+              class="btn-pink text-white px-8 py-4 rounded-full font-semibold text-lg w-full md:w-auto relative overflow-hidden"
+            >
+              <span class="relative z-10"
+                ><i class="fas fa-paper-plane mr-2"></i>Send Message 💕</span
+              >
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer
+      class="gradient-pink-dark text-white py-20 px-6 relative overflow-hidden"
+    >
+      <div class="absolute top-0 left-0 w-full h-full opacity-10">
+        <div class="absolute top-10 left-10 text-6xl">🎂</div>
+        <div class="absolute top-20 right-20 text-5xl">🍰</div>
+        <div class="absolute bottom-20 left-1/4 text-4xl">💕</div>
+        <div class="absolute bottom-10 right-1/3 text-5xl">✨</div>
+      </div>
+      <div class="container mx-auto relative z-10">
+        <div class="grid md:grid-cols-3 gap-8 mb-8">
+          <div>
+            <div class="flex items-center space-x-2 mb-4">
+              <i class="fas fa-birthday-cake text-3xl"></i>
+              <span class="text-2xl font-bold font-sweet">Sweet Dreams</span>
+              <span class="text-2xl">✨</span>
+            </div>
+            <p class="text-pink-100 text-lg">
+              Creating sweet memories, one cake at a time. 💖
+            </p>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold mb-4">Quick Links</h3>
+            <ul class="space-y-2 text-pink-100">
+              <li>
+                <a href="#home" class="hover:text-white transition">Home</a>
+              </li>
+              <li>
+                <a href="#cakes" class="hover:text-white transition">Cakes</a>
+              </li>
+              <li>
+                <a href="#about" class="hover:text-white transition">About</a>
+              </li>
+              <li>
+                <a href="#contact" class="hover:text-white transition"
+                  >Contact</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold mb-4">Follow Us</h3>
+            <div class="flex space-x-4">
+              <a
+                href="#"
+                class="bg-white/20 hover:bg-white/30 rounded-full w-10 h-10 flex items-center justify-center transition"
+              >
+                <i class="fab fa-facebook-f"></i>
+              </a>
+              <a
+                href="#"
+                class="bg-white/20 hover:bg-white/30 rounded-full w-10 h-10 flex items-center justify-center transition"
+              >
+                <i class="fab fa-instagram"></i>
+              </a>
+              <a
+                href="#"
+                class="bg-white/20 hover:bg-white/30 rounded-full w-10 h-10 flex items-center justify-center transition"
+              >
+                <i class="fab fa-twitter"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="border-t border-pink-400 pt-8 text-center text-pink-100">
+          <p>&copy; 2026 Sweet Dreams Cake Shop. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>
