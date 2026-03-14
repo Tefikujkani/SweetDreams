@@ -221,7 +221,6 @@
           )
           .join("");
 
-        // Wire up Add to Cart buttons with notification and green "Added!" state
         container.querySelectorAll(".add-to-cart-menu").forEach((btn) => {
           btn.addEventListener("click", function () {
             const index = parseInt(this.getAttribute("data-cake-index"), 10);

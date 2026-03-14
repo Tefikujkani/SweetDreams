@@ -120,7 +120,6 @@
         const reader = new FileReader();
 
         reader.onloadend = function() {
-            // This 'reader.result' is the image turned into text
             const newCake = {
                 id: Date.now(),
                 name: document.getElementById('adminCakeName').value,
